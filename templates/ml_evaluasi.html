@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-2">Evaluasi & Komparasi Model Prediksi (NIM ...0172)</h1>
+<p class="text-sm text-slate-500 mb-6">Parameter Personalisasi: <code>random_state = 172</code> | Split Utama (d4 genap): <strong>70:30</strong> & Pembanding <strong>80:20</strong></p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    {% for title, ev in [('Split 70:30 (Utama)', e70), ('Split 80:20 (Pembanding)', e80)] %}
+    <div class="bg-white p-5 rounded-xl border border-slate-200">
+        <h2 class="font-bold text-lg mb-3 border-b pb-2">{{ title }}</h2>
+        <div class="grid grid-cols-2 gap-4 mb-4 text-sm">
+            <div class="bg-slate-50 p-3 rounded border">
+                <div class="text-xs text-slate-500">Backpropagation (MLP)</div>
+                <div class="text-xl font-bold text-emerald-600">{{ ev.mlp.accuracy }}%</div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded border">
+                <div class="text-xs text-slate-500">Decision Tree</div>
+                <div class="text-xl font-bold text-blue-600">{{ ev.dt.accuracy }}%</div>
+            </div>
+        </div>
+
+        <h3 class="text-xs font-bold uppercase text-slate-500 mb-1">Metrik Per Kelas - Backpropagation (MLP)</h3>
+        <table class="w-full text-xs text-left mb-4 border">
+            <thead class="bg-slate-100">
+                <tr><th class="p-1.5">Kelas</th><th class="p-1.5">Precision</th><th class="p-1.5">Recall</th><th class="p-1.5">F1-Score</th></tr>
+            </thead>
+            <tbody class="divide-y">
+                {% for m in ev.mlp.per_class %}
+                <tr><td class="p-1.5 font-medium">{{ m.kelas }}</td><td class="p-1.5">{{ m.precision }}%</td><td class="p-1.5">{{ m.recall }}%</td><td class="p-1.5">{{ m.f1 }}%</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h3 class="text-xs font-bold uppercase text-slate-500 mb-1">Confusion Matrix MLP {{ ev.classes }}</h3>
+        <pre class="bg-slate-900 text-emerald-400 p-2 rounded text-xs overflow-x-auto">{{ ev.mlp.cm }}</pre>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="bg-white p-5 rounded-xl border border-slate-200">
+    <h2 class="font-bold text-lg mb-1">Validasi vs Keputusan Manual Narasumber (10 Data)</h2>
+    <p class="text-xs text-slate-500 mb-4">Kesesuaian MLP: <strong>{{ cocok_mlp }}/10</strong> | Kesesuaian Decision Tree: <strong>{{ cocok_dt }}/10</strong></p>
+    <table class="w-full text-sm text-left border">
+        <thead class="bg-slate-100">
+            <tr>
+                <th class="p-2">Kode</th><th class="p-2">Supplier</th><th class="p-2">Label WP</th>
+                <th class="p-2">Manual Narasumber</th><th class="p-2">Prediksi MLP</th><th class="p-2">Prediksi DT</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y">
+            {% for n in narasumber %}
+            <tr>
+                <td class="p-2 font-bold">{{ n.kode }}</td>
+                <td class="p-2">{{ n.nama }}</td>
+                <td class="p-2">{{ n.wp_label }}</td>
+                <td class="p-2 font-semibold">{{ n.manual }}</td>
+                <td class="p-2">{{ n.pred_mlp }}</td>
+                <td class="p-2">{{ n.pred_dt }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

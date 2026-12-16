@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="max-w-xl mx-auto bg-white p-6 rounded-xl border border-slate-200">
+    <h1 class="text-xl font-bold mb-1">Mode Pengguna (Prediksi Kelayakan Instan)</h1>
+    <p class="text-xs text-slate-500 mb-4">Cukup pilih kondisi kriteria supplier tanpa perlu mengisi bobot matematis.</p>
+
+    <form method="POST" class="space-y-3 text-sm">
+        {% for k in kriteria %}
+        <div>
+            <label class="block font-medium mb-1">{{ k.kode_kriteria }} - {{ k.nama_kriteria }}</label>
+            <select name="k_{{ k.id }}" class="w-full border rounded px-3 py-2">
+                {% for s in skala_map[k.id] %}
+                <option value="{{ s.nilai_angka }}">{{ s.nilai_angka }} - {{ s.keterangan }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endfor %}
+        <button type="submit" class="w-full bg-emerald-600 text-white py-2.5 rounded-lg font-medium hover:bg-emerald-500 mt-2">Prediksi Kelayakan Supplier</button>
+    </form>
+
+    {% if hasil %}
+    <div class="mt-6 p-4 bg-slate-900 text-white rounded-lg">
+        <div class="text-xs text-slate-400 uppercase mb-2">Hasil Prediksi Model Terlatih:</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <div class="text-xs text-slate-300">Backpropagation (MLP)</div>
+                <div class="text-lg font-bold text-emerald-400">{{ hasil.mlp }}</div>
+            </div>
+            <div>
+                <div class="text-xs text-slate-300">Decision Tree</div>
+                <div class="text-lg font-bold text-sky-400">{{ hasil.dt }}</div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

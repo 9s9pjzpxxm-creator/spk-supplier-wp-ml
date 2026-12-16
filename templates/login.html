@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-8 rounded-xl shadow-sm border border-slate-200 mt-10">
+    <h2 class="text-xl font-bold mb-4 text-slate-800">Login Sistem SPK</h2>
+    <form method="POST" class="space-y-4">
+        <div>
+            <label class="block text-sm font-medium mb-1">Username</label>
+            <input type="text" name="username" required class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="admin / penilai / pimpinan">
+        </div>
+        <div>
+            <label class="block text-sm font-medium mb-1">Password</label>
+            <input type="password" name="password" required class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="admin123 / penilai123 / pimpinan123">
+        </div>
+        <button type="submit" class="w-full bg-slate-900 text-white py-2 rounded-lg text-sm font-medium hover:bg-slate-800">Masuk</button>
+    </form>
+    <div class="mt-4 text-xs text-slate-500 border-t pt-3">
+        <p><strong>Akun Demo:</strong></p>
+        <p>Admin: <code>admin</code> / <code>admin123</code></p>
+        <p>Penilai: <code>penilai</code> / <code>penilai123</code></p>
+        <p>Pimpinan: <code>pimpinan</code> / <code>pimpinan123</code></p>
+    </div>
+</div>
+{% endblock %}

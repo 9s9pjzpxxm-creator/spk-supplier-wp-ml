@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>SPK Supplier UMKM - WP & ML</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <nav class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center shadow">
+        <div class="font-bold text-lg tracking-wide">SPK Supplier UMKM <span class="text-emerald-400 text-sm font-normal">| WP + ML</span></div>
+        <div class="space-x-4 text-sm">
+            {% if session.get('user_id') %}
+                <a href="/dashboard" class="hover:text-emerald-400">Dashboard WP</a>
+                {% if session.get('role') == 'admin' %}
+                <a href="/kriteria" class="hover:text-emerald-400">Kriteria & Bobot</a>
+                {% endif %}
+                {% if session.get('role') in ['admin', 'penilai'] %}
+                <a href="/penilaian" class="hover:text-emerald-400">Input Penilaian</a>
+                {% endif %}
+                <a href="/ml-evaluasi" class="hover:text-emerald-400">Komparasi & Evaluasi ML</a>
+                <a href="/mode-pengguna" class="bg-emerald-600 px-3 py-1.5 rounded hover:bg-emerald-500">Mode Pengguna</a>
+                <a href="/logout" class="text-rose-400 hover:underline ml-2">Keluar ({{ session.get('role') }})</a>
+            {% else %}
+                <a href="/mode-pengguna" class="bg-emerald-600 px-3 py-1.5 rounded">Mode Pengguna</a>
+                <a href="/" class="hover:underline">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+    <main class="max-w-6xl mx-auto p-6">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="bg-emerald-100 border border-emerald-400 text-emerald-800 px-4 py-3 rounded mb-4 text-sm">
+                    {{ messages[0] }}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

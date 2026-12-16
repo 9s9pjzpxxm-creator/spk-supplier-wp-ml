@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-white p-5 rounded-xl border border-slate-200">
+        <h2 class="font-bold text-base mb-3">Tambah Kriteria Baru (Demo 10 Menit)</h2>
+        <form method="POST" class="space-y-3 text-sm">
+            <input type="hidden" name="aksi" value="tambah">
+            <div>
+                <label class="block text-xs font-medium">Kode Kriteria</label>
+                <input type="text" name="kode_kriteria" required placeholder="Contoh: C6" class="w-full border rounded px-2.5 py-1.5">
+            </div>
+            <div>
+                <label class="block text-xs font-medium">Nama Kriteria</label>
+                <input type="text" name="nama_kriteria" required placeholder="Contoh: Sertifikasi Halal" class="w-full border rounded px-2.5 py-1.5">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-xs font-medium">Jenis</label>
+                    <select name="jenis" class="w-full border rounded px-2 py-1.5">
+                        <option value="benefit">Benefit</option>
+                        <option value="cost">Cost</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium">Bobot</label>
+                    <input type="number" step="0.1" name="bobot" required value="3" class="w-full border rounded px-2.5 py-1.5">
+                </div>
+            </div>
+            <div class="border-t pt-2">
+                <p class="text-xs font-semibold mb-1">Tabel Skala Terpisah (1-5):</p>
+                {% for i in range(1, 6) %}
+                <input type="text" name="skala_{{i}}" placeholder="Keterangan Skala {{i}}" required class="w-full border rounded px-2 py-1 text-xs mb-1">
+                {% endfor %}
+            </div>
+            <button type="submit" class="w-full bg-emerald-600 text-white py-2 rounded font-medium hover:bg-emerald-500">Simpan & Hitung Ulang WP</button>
+        </form>
+    </div>
+
+    <div class="md:col-span-2 bg-white p-5 rounded-xl border border-slate-200">
+        <h2 class="font-bold text-base mb-3">Ubah Bobot Kriteria Aktif</h2>
+        <form method="POST">
+            <input type="hidden" name="aksi" value="update_bobot">
+            <table class="w-full text-sm text-left mb-4">
+                <thead class="bg-slate-100 border-b">
+                    <tr>
+                        <th class="p-2">Kode</th>
+                        <th class="p-2">Nama Kriteria</th>
+                        <th class="p-2">Jenis</th>
+                        <th class="p-2">Bobot</th>
+                        <th class="p-2">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y">
+                    {% for k in kriteria %}
+                    <tr>
+                        <td class="p-2 font-bold">{{ k.kode_kriteria }}</td>
+                        <td class="p-2">{{ k.nama_kriteria }}</td>
+                        <td class="p-2 uppercase text-xs">{{ k.jenis }}</td>
+                        <td class="p-2">
+                            <input type="number" step="0.1" name="bobot_{{ k.id }}" value="{{ k.bobot }}" class="w-20 border rounded px-2 py-1">
+                        </td>
+                        <td class="p-2">
+                            <button type="submit" formaction="/kriteria" name="kriteria_id" value="{{ k.id }}" onclick="this.form.aksi.value='hapus'" class="text-rose-600 text-xs hover:underline">Hapus</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <button type="submit" class="bg-slate-900 text-white px-4 py-2 rounded text-sm hover:bg-slate-800">Simpan Perubahan Bobot</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

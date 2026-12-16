@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="bg-white p-6 rounded-xl border border-slate-200 max-w-2xl mx-auto">
+    <h2 class="text-lg font-bold mb-4">Input Alternatif Supplier & Penilaian Kriteria</h2>
+    <form method="POST" class="space-y-4 text-sm">
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block font-medium mb-1">Kode Supplier</label>
+                <input type="text" name="kode_supplier" required placeholder="S61" class="w-full border rounded px-3 py-2">
+            </div>
+            <div>
+                <label class="block font-medium mb-1">Nama Supplier</label>
+                <input type="text" name="nama_supplier" required placeholder="CV Kopi Arjuno" class="w-full border rounded px-3 py-2">
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block font-medium mb-1">Kontak</label>
+                <input type="text" name="kontak" required placeholder="0812..." class="w-full border rounded px-3 py-2">
+            </div>
+            <div>
+                <label class="block font-medium mb-1">Alamat</label>
+                <input type="text" name="alamat" required placeholder="Malang" class="w-full border rounded px-3 py-2">
+            </div>
+        </div>
+        <div class="border-t pt-3 space-y-3">
+            <h3 class="font-semibold text-slate-700">Penilaian Berdasarkan Skala:</h3>
+            {% for k in kriteria %}
+            <div>
+                <label class="block text-xs font-medium mb-1">{{ k.kode_kriteria }} - {{ k.nama_kriteria }} ({{ k.jenis }})</label>
+                <select name="kriteria_{{ k.id }}" class="w-full border rounded px-3 py-2">
+                    {% for s in skala_map[k.id] %}
+                    <option value="{{ s.id }}">{{ s.nilai_angka }} - {{ s.keterangan }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endfor %}
+        </div>
+        <button type="submit" class="w-full bg-slate-900 text-white py-2.5 rounded-lg font-medium hover:bg-slate-800">Simpan & Hitung WP</button>
+    </form>
+</div>
+{% endblock %}
