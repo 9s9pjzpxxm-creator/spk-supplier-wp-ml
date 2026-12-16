@@ -10,7 +10,7 @@
             <label class="block font-medium mb-1">{{ k.kode_kriteria }} - {{ k.nama_kriteria }}</label>
             <select name="k_{{ k.id }}" class="w-full border rounded px-3 py-2">
                 {% for s in skala_map[k.id] %}
-                <option value="{{ s.nilai_angka }}">{{ s.nilai_angka }} - {{ s.keterangan }}</option>
+                <option value="{{ s.nilai_angka }}" {% if request.form.get('k_' ~ k.id) == s.nilai_angka|string %}selected{% endif %}>{{ s.nilai_angka }} - {{ s.keterangan }}</option>
                 {% endfor %}
             </select>
         </div>
